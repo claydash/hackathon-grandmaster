@@ -1,0 +1,6 @@
+# hackathon working files: never public
+hack/
+auth.json
+smoke/
+.env*
+!.env.example
