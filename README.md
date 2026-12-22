@@ -41,13 +41,15 @@ flowchart LR
     direction TB
     B["build<br/>engineer agents in parallel"] --> DR["double review<br/>correctness, judges"] --> D["demo video<br/>and submit"]
   end
-  plan --> decide --> ship --> S["retro<br/>edits the skills,<br/>check_pack.py"]
-  S -.->|next event| plan
-  GM(["GM persona"]) -.-> decide
-  GM -.-> ship
+  subgraph learn["4. Improve"]
+    direction TB
+    S["retro<br/>edits the skills"] --> K["check_pack.py"]
+  end
+  plan --> decide --> ship --> learn
+  GM(["GM persona: 12 thinking moves"]) -.-> decide
 ```
 
-Each phase ends at a gate: the orchestrator writes `GATE n PASSED: <evidence>` in the ledger before it moves on.
+Each phase ends at a gate: the orchestrator writes `GATE n PASSED: <evidence>` in the ledger before it moves on. The retro edits the same skills the next event will run.
 
 ## Choices and trade-offs
 
