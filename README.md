@@ -27,29 +27,24 @@ Start with "run hackathon final skill" and paste a link.
 ## Architecture
 
 ```mermaid
-flowchart TD
-  U["You: 'run hackathon final skill' plus an event link"] --> F["hackathon-final-skill<br/>orchestrator, state in hack/LEDGER.md"]
-  F --> P0["Prep and intake<br/>hackathon-prep, hackathon-portfolio, hackathon-platforms<br/>schedule.py sets the time budget"]
-  P0 --> R["Recon<br/>hackathon-recon"]
-  R --> RS["Research<br/>hackathon-research"]
-  RS --> I["Ideate 40 to 5 to 1<br/>hackathon-ideate, score_ideas.py, hackathon-council"]
-  I --> A["Architect<br/>hackathon-architect: SPEC.md and the demo path"]
-  A --> B["Build<br/>hackathon-build"]
-  B --> E1["engineer agent"]
-  B --> E2["engineer agent"]
-  B --> E3["engineer agent"]
-  E1 --> DR["Double review<br/>hackathon-double-review: correctness, then judge simulation"]
-  E2 --> DR
-  E3 --> DR
-  DR --> D["Demo and submit<br/>hackathon-demo, hackathon-video, hackathon-submit"]
-  D --> AG["hackathon-afterglow<br/>portfolio entry and posts"]
-  D --> S["Retro<br/>hackathon-self-improve edits the skills, check_pack.py"]
-  S -.->|next event| F
-  GM(["GM persona<br/>hackathon-grandmaster"]) -.-> I
-  GM -.-> A
-  GM -.-> DR
-  SC(["hackathon-skill-scout<br/>skill-first, REGISTRY.md"]) -.-> A
-  SC -.-> B
+flowchart LR
+  U(["event link"]) --> plan
+  subgraph plan["1. Plan"]
+    direction TB
+    F["hackathon-final-skill<br/>state in hack/LEDGER.md"] --> P0["prep and intake<br/>schedule.py"] --> R["recon"] --> RS["research"]
+  end
+  subgraph decide["2. Decide"]
+    direction TB
+    I["ideate 40 → 5 → 1<br/>score_ideas.py"] --> C["council of 5"] --> A["architect<br/>SPEC.md, demo path"]
+  end
+  subgraph ship["3. Build and ship"]
+    direction TB
+    B["build<br/>engineer agents in parallel"] --> DR["double review<br/>correctness, judges"] --> D["demo video<br/>and submit"]
+  end
+  plan --> decide --> ship --> S["retro<br/>edits the skills,<br/>check_pack.py"]
+  S -.->|next event| plan
+  GM(["GM persona"]) -.-> decide
+  GM -.-> ship
 ```
 
 Each phase ends at a gate: the orchestrator writes `GATE n PASSED: <evidence>` in the ledger before it moves on.
